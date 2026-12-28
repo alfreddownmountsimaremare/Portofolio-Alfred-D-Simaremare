@@ -1110,13 +1110,6 @@ footer {
   .experience-text h3 { font-size: .98rem; }
   .experience-text li { font-size: .86rem; }
 
-  .project-grid { grid-template-columns: 1fr; }
-
-  .project-card {
-    min-height: 205px;
-    padding: 22px;
-  }
-
   .skills .skills,
   .skill-text-card {
     width: 88px;
