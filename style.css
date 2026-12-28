@@ -533,190 +533,153 @@ section {
 
 
 
-/* PROJECT SECTION */
-#projects {
-  background: linear-gradient(135deg, #e8f4ff, #d8ebff, #f5fbff);
-  padding: 65px 4%;
+
+/* =====================================
+   PROJECT CARDS - UNIFORM SIZE
+===================================== */
+
+#projects .project-grid {
+  align-items: start !important;
 }
 
-/* 6 CARDS TOP ROW + 5 CENTERED BOTTOM ROW */
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
+#projects .project-card {
+  height: 200px !important;
+  min-height: 200px !important;
+  box-sizing: border-box !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+
+  padding: 23px 20px !important;
+  border-radius: 17px !important;
 }
 
-/* PROJECT CARDS */
-.project-card {
-  grid-column: span 2;
-  min-width: 0;
-  padding: 20px 17px;
-  border-radius: 15px;
-  color: white;
-  background: linear-gradient(135deg, #08265f, #0757b9 55%, #087fe7);
-  box-shadow: 0 10px 24px rgba(8,73,153,.16);
-  text-decoration: none;
-  transition: .3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 30px rgba(8,73,153,.23);
-}
-
-/* SECOND ROW: CENTERED BETWEEN FIRST ROW CARDS */
-.project-card:nth-child(7)  { grid-column: 2 / span 2; }
-.project-card:nth-child(8)  { grid-column: 4 / span 2; }
-.project-card:nth-child(9)  { grid-column: 6 / span 2; }
-.project-card:nth-child(10) { grid-column: 8 / span 2; }
-.project-card:nth-child(11) { grid-column: 10 / span 2; }
-
-/* CARD NUMBER */
-.project-number {
-  display: block;
-  color: #8deaff;
-  font-size: .62rem;
-  font-weight: 800;
-  letter-spacing: .13em;
+/* PROJECT NUMBER */
+#projects .project-number {
+  font-size: .65rem;
   margin-bottom: 12px;
-}
-
-/* CARD TITLE */
-.project-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.project-card h3 {
-  color: white;
-  font-size: .85rem;
-  line-height: 1.5;
-  font-weight: 800;
-  margin: 0;
-  text-align: left;
-}
-
-/* PLUS ICON */
-.project-toggle {
-  color: #8deaff;
-  font-size: 1.25rem;
-  font-weight: 700;
   flex-shrink: 0;
 }
 
-/* DETAIL PANEL BELOW ALL CARDS */
-.project-detail {
-  display: none;
-  grid-column: 1 / -1;
-  padding: 25px 30px;
-  margin-top: 8px;
-  border-radius: 16px;
-  color: white;
-  background: linear-gradient(135deg, #08265f, #0757b9 55%, #087fe7);
-  box-shadow: 0 12px 28px rgba(8,73,153,.18);
-  scroll-margin-top: 25px;
+/* PROJECT TITLE */
+#projects .project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  flex: 1;
 }
 
-.project-detail:target {
-  display: block;
+#projects .project-card h3 {
+  font-size: .88rem !important;
+  line-height: 1.55 !important;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* PLUS ICON */
+#projects .project-toggle {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+}
+
+/* =====================================
+   SOFT PROJECT DETAIL PANEL
+===================================== */
+
+#projects .project-detail:target {
+  display: block !important;
+
+  background: linear-gradient(
+    135deg,
+    #f0f7ff 0%,
+    #e7f2ff 55%,
+    #f5f9ff 100%
+  ) !important;
+
+  color: #193653 !important;
+
+  border: 1px solid rgba(48, 112, 180, .16);
+
+  border-radius: 17px;
+  padding: 30px 34px;
+  margin-top: 12px;
+
+  box-shadow: 0 10px 28px rgba(31, 83, 140, .09);
+
   animation: projectFade .3s ease;
 }
 
-.project-detail h3 {
-  color: white;
-  font-size: 1.1rem;
-  margin: 0 0 15px;
-}
-
-.project-detail p {
-  color: #e2f2ff;
-  font-size: .9rem;
-  line-height: 1.8;
-  margin-bottom: 18px;
-}
-
-/* VIEW PROJECT */
-.project-link {
-  display: inline-block;
-  padding: 9px 18px;
-  border: 1px solid rgba(255,255,255,.65);
-  border-radius: 8px;
-  color: white;
-  background: rgba(255,255,255,.12);
-  text-decoration: none;
+/* DETAIL TITLE */
+#projects .project-detail h3 {
+  color: #12345a !important;
+  font-size: 1.12rem;
   font-weight: 800;
-  font-size: .82rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
 }
 
-.project-link:hover {
-  color: #0757b9;
-  background: white;
+/* DETAIL DESCRIPTION */
+#projects .project-detail p {
+  color: #435b73 !important;
+  font-size: .92rem;
+  line-height: 1.85;
+  margin-bottom: 22px;
 }
 
 /* CLOSE BUTTON */
-.project-close {
-  float: right;
-  color: #8deaff;
-  text-decoration: none;
-  font-weight: 700;
+#projects .project-close {
+  color: #3976b5 !important;
   font-size: .85rem;
+  font-weight: 800;
 }
 
-@keyframes projectFade {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+#projects .project-close:hover {
+  color: #0b4c91 !important;
 }
 
-/* TABLET */
+/* VIEW PROJECT BUTTON */
+#projects .project-detail .project-link {
+  color: #ffffff !important;
+  background: #1769bd !important;
+  border: 1px solid #1769bd !important;
+
+  padding: 10px 20px;
+  border-radius: 8px;
+
+  transition: .25s ease;
+}
+
+#projects .project-detail .project-link:hover {
+  background: #0b4c91 !important;
+  border-color: #0b4c91 !important;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
 @media (max-width: 1000px) {
-  .project-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .project-card {
-    grid-column: span 2;
-  }
-
-  .project-card:nth-child(7),
-  .project-card:nth-child(8),
-  .project-card:nth-child(9),
-  .project-card:nth-child(10),
-  .project-card:nth-child(11) {
-    grid-column: span 2;
+  #projects .project-card {
+    height: 185px !important;
+    min-height: 185px !important;
   }
 }
 
-/* MOBILE */
 @media (max-width: 600px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+  #projects .project-card {
+    height: 175px !important;
+    min-height: 175px !important;
+    padding: 17px 14px !important;
   }
 
-  .project-card,
-  .project-card:nth-child(n) {
-    grid-column: span 1;
-    padding: 17px 14px;
+  #projects .project-card h3 {
+    font-size: .8rem !important;
   }
 
-  .project-card h3 {
-    font-size: .8rem;
-  }
-
-  .project-detail {
-    grid-column: 1 / -1;
-    padding: 20px;
+  #projects .project-detail:target {
+    padding: 22px !important;
   }
 }
 
